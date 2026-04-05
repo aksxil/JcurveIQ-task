@@ -1,0 +1,97 @@
+[
+  {
+    "type": "run_started",
+    "run_id": "r_001",
+    "query": "Analyse Apple R&D intensity",
+    "timestamp": 1
+  },
+  {
+    "type": "task_spawned",
+    "task_id": "t_001",
+    "label": "Fetch Apple Data",
+    "agent": "fetcher",
+    "parallel_group": null,
+    "depends_on": [],
+    "timestamp": 2
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_001",
+    "status": "running",
+    "timestamp": 3
+  },
+  {
+    "type": "partial_output",
+    "task_id": "t_001",
+    "content": "Apple R&D growing...",
+    "is_final": false,
+    "timestamp": 4
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_001",
+    "status": "complete",
+    "timestamp": 5
+  },
+  {
+    "type": "run_complete",
+    "run_id": "r_001",
+    "status": "complete",
+    "duration_ms": 5000,
+    "output": {
+      "summary": "Final analysis result"
+    },
+    "timestamp": 6
+  },
+  {
+  "type": "task_spawned",
+  "task_id": "t_002",
+  "label": "Fetch Microsoft Data",
+  "agent": "fetcher",
+  "parallel_group": "group_1",
+  "depends_on": []
+},
+{
+  "type": "task_spawned",
+  "task_id": "t_003",
+  "label": "Fetch Google Data",
+  "agent": "fetcher",
+  "parallel_group": "group_1",
+  "depends_on": []
+},
+{
+  "type": "task_spawned",
+  "task_id": "t_004",
+  "label": "Fetch Meta Data",
+  "agent": "fetcher",
+  "parallel_group": "group_1",
+  "depends_on": []
+},{
+  "type": "task_update",
+  "task_id": "t_004",
+  "status": "running"
+},
+{
+  "type": "task_update",
+  "task_id": "t_004",
+  "status": "failed",
+  "error": "Rate limit hit. Retrying..."
+},
+{
+  "type": "task_update",
+  "task_id": "t_004",
+  "status": "running"
+},
+{
+  "type": "task_update",
+  "task_id": "t_004",
+  "status": "cancelled",
+  "reason": "sufficient_data"
+},
+{
+  "type": "agent_thought",
+  "task_id": "coordinator",
+  "thought": "Breaking into Apple data, peer comparison, and synthesis.",
+  "timestamp": 2
+}
+]
